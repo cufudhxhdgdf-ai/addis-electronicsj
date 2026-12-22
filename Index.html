@@ -1,0 +1,1300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Addis Electronics — Ethiopia's Premier Tech Store</title>
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#eef6ff',
+                            100: '#d9eaff',
+                            500: '#1d4ed8',
+                            600: '#1e40af',
+                            700: '#1e3a8a',
+                            900: '#0f172a',
+                        },
+                        et: {
+                            green: '#078930',
+                            yellow: '#FCDD09',
+                            red: '#DA121A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .slide-over { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-slate-900 text-white text-xs sm:text-sm py-2 px-4 text-center">
+        <span class="inline-flex items-center gap-2">
+            <i class="fa-solid fa-truck-fast text-amber-400"></i>
+            Same-Day Delivery across Addis Ababa (Bole, Kazanchis, Piassa, Sarbet) • Pay easily with <strong>Telebirr</strong> & <strong>CBE Birr</strong>
+        </span>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Logo -->
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('store')">
+                    <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-microchip text-lg"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">Addis<span class="text-brand-600">Electronics</span></h1>
+                        <p class="text-[10px] sm:text-xs text-slate-500 font-medium hidden sm:block">Bole Medhanialem, Addis Ababa</p>
+                    </div>
+                </div>
+
+                <!-- Search Bar (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-6">
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input id="searchInputDesktop" type="text" placeholder="Search phones, laptops, headphones..." 
+                            oninput="handleSearch(this.value)"
+                            class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-100 border border-transparent rounded-xl focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-1.5 sm:gap-3">
+                    <!-- View Switchers -->
+                    <button id="navStoreBtn" onclick="switchView('store')" class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-brand-50 text-brand-600 transition">
+                        Store
+                    </button>
+                    <button id="navAdminBtn" onclick="switchView('admin')" class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-gauge-high"></i> <span class="hidden sm:inline">Admin</span>
+                    </button>
+
+                    <!-- Orders / Account Button -->
+                    <button onclick="openAuthOrProfile()" class="p-2 sm:px-3 sm:py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition flex items-center gap-2 text-xs sm:text-sm font-medium">
+                        <i class="fa-regular fa-circle-user text-lg"></i>
+                        <span id="authBtnText" class="hidden sm:inline">Sign In</span>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button onclick="toggleCart(true)" class="relative p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition flex items-center gap-2 text-xs sm:text-sm font-semibold shadow-sm">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="hidden sm:inline">Cart</span>
+                        <span id="cartCountBadge" class="absolute -top-1.5 -right-1.5 sm:static bg-amber-400 text-slate-900 text-[11px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar (Mobile) -->
+            <div class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input id="searchInputMobile" type="text" placeholder="Search phones, laptops, gaming..." 
+                        oninput="handleSearch(this.value)"
+                        class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100 border border-transparent rounded-xl focus:bg-white focus:border-brand-500 outline-none">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Toast -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+    <!-- ========================================== -->
+    <!-- MAIN CONTENT: STOREFRONT VIEW              -->
+    <!-- ========================================== -->
+    <main id="storeView" class="flex-1">
+        <!-- Hero Banner -->
+        <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-900 text-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-semibold border border-amber-400/30">
+                            <i class="fa-solid fa-bolt"></i> Ethiopian Tech Festival Deals
+                        </span>
+                        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                            Original Electronics in <span class="text-amber-400">Addis Ababa</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+                            Shop genuine smartphones, laptops, gaming gear, and accessories with official warranty and transparent prices in Ethiopian Birr (ETB).
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="scrollToProducts()" class="px-6 py-3 rounded-xl bg-amber-400 text-slate-900 font-bold text-sm hover:bg-amber-300 transition shadow-lg">
+                                Shop Now <i class="fa-solid fa-arrow-down ml-1.5"></i>
+                            </button>
+                            <button onclick="filterCategory('Smartphones')" class="px-6 py-3 rounded-xl bg-white/10 text-white font-semibold text-sm hover:bg-white/20 transition border border-white/20">
+                                Explore Smartphones
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 hidden lg:flex justify-end">
+                        <div class="relative bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-3xl shadow-2xl max-w-sm">
+                            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80" alt="MacBook Pro" class="rounded-2xl w-full h-56 object-cover shadow-md">
+                            <div class="mt-4 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-amber-300 font-semibold uppercase">Featured Deal</p>
+                                    <p class="font-bold text-white text-base">MacBook Pro M3</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-slate-300 line-through">245,000 Br</p>
+                                    <p class="font-extrabold text-amber-400 text-lg">225,000 Br</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Badges -->
+        <section class="bg-white border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="flex items-center gap-3 p-2">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-truck-fast text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-900">Same-Day Delivery</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500">Across Addis Ababa</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-2">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-shield-halved text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-900">1-Year Warranty</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500">100% Genuine Products</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-2">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-mobile-screen-button text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-900">Telebirr & CBE Birr</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500">Chapa & Cash on Delivery</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-2">
+                        <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-headset text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-900">Local Support</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500">Bole Medhanialem Store</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Catalog Section -->
+        <section id="catalogSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            <!-- Categories & Sorting -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar" id="categoryTabs">
+                    <!-- Populated via JS -->
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-xs text-slate-500 font-medium">Sort:</span>
+                    <select id="sortSelect" onchange="renderProducts()" class="text-xs sm:text-sm font-medium bg-white border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-brand-500">
+                        <option value="featured">Featured</option>
+                        <option value="priceLow">Price: Low to High</option>
+                        <option value="priceHigh">Price: High to Low</option>
+                        <option value="name">Name: A–Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="catalogLoading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 py-8">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-80"></div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-80"></div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-80"></div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-80"></div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 hidden"></div>
+
+            <!-- Empty Search State -->
+            <div id="emptyProductsState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+                <i class="fa-solid fa-box-open text-4xl text-slate-300 mb-3"></i>
+                <h3 class="text-lg font-bold text-slate-800">No products found</h3>
+                <p class="text-sm text-slate-500 mt-1">Try changing your search term or selecting another category.</p>
+                <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-brand-600 text-white rounded-xl text-sm font-semibold hover:bg-brand-700 transition">Reset Filters</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- MAIN CONTENT: ADMIN DASHBOARD VIEW         -->
+    <!-- ========================================== -->
+    <main id="adminView" class="flex-1 hidden bg-slate-50 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <!-- Admin Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-gauge-high text-brand-600"></i> Admin Dashboard
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Manage products, live inventory, and customer orders for Addis Electronics.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openProductModal()" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-semibold transition flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-plus"></i> Add Product
+                    </button>
+                    <button onclick="switchView('store')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-semibold transition">
+                        Back to Store
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Metrics Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Revenue</p>
+                    <h3 id="kpiRevenue" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">0 Br</h3>
+                    <p class="text-xs text-emerald-600 font-medium mt-1"><i class="fa-solid fa-arrow-trend-up mr-1"></i>Live Orders</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Orders</p>
+                    <h3 id="kpiOrders" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">0</h3>
+                    <p class="text-xs text-slate-500 font-medium mt-1">All time orders</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Active Products</p>
+                    <h3 id="kpiProducts" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">0</h3>
+                    <p class="text-xs text-blue-600 font-medium mt-1">In catalog</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Low Stock Alerts</p>
+                    <h3 id="kpiLowStock" class="text-xl sm:text-2xl font-extrabold text-red-600 mt-2">0</h3>
+                    <p class="text-xs text-slate-500 font-medium mt-1">Items with ≤ 3 left</p>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="flex gap-2 border-b border-slate-200">
+                <button id="adminTabInventory" onclick="switchAdminTab('inventory')" class="px-4 py-2.5 text-sm font-bold border-b-2 border-brand-600 text-brand-600">
+                    Inventory Management
+                </button>
+                <button id="adminTabOrders" onclick="switchAdminTab('orders')" class="px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+                    Order Management
+                </button>
+            </div>
+
+            <!-- Inventory Table -->
+            <div id="adminInventorySection" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-bold">
+                            <tr>
+                                <th class="px-5 py-3.5">Product</th>
+                                <th class="px-5 py-3.5">Category</th>
+                                <th class="px-5 py-3.5">Price (ETB)</th>
+                                <th class="px-5 py-3.5">Stock</th>
+                                <th class="px-5 py-3.5 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductsBody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Table -->
+            <div id="adminOrdersSection" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-bold">
+                            <tr>
+                                <th class="px-5 py-3.5">Order ID</th>
+                                <th class="px-5 py-3.5">Customer</th>
+                                <th class="px-5 py-3.5">Payment</th>
+                                <th class="px-5 py-3.5">Total (ETB)</th>
+                                <th class="px-5 py-3.5">Status</th>
+                                <th class="px-5 py-3.5">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminOrdersBody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2 text-white">
+                        <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center"><i class="fa-solid fa-microchip"></i></div>
+                        <span class="font-extrabold text-lg">Addis<span class="text-amber-400">Electronics</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Ethiopia's trusted destination for original smartphones, laptops, gaming gear, and tech accessories.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Shop Categories</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><button onclick="filterCategory('Smartphones'); scrollToProducts();" class="hover:text-white">Smartphones</button></li>
+                        <li><button onclick="filterCategory('Laptops'); scrollToProducts();" class="hover:text-white">Laptops</button></li>
+                        <li><button onclick="filterCategory('Audio'); scrollToProducts();" class="hover:text-white">Audio & Headphones</button></li>
+                        <li><button onclick="filterCategory('Gaming'); scrollToProducts();" class="hover:text-white">Gaming Consoles</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Contact & Store</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><i class="fa-solid fa-location-dot mr-2 text-amber-400"></i>Bole Medhanialem, Addis Ababa</li>
+                        <li><i class="fa-solid fa-phone mr-2 text-amber-400"></i>+251 11 662 0000 / +251 91 123 4567</li>
+                        <li><i class="fa-solid fa-envelope mr-2 text-amber-400"></i>sales@addiselectronics.et</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Payment Methods</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-[11px] font-semibold text-white">Telebirr</span>
+                        <span class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-[11px] font-semibold text-white">CBE Birr</span>
+                        <span class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-[11px] font-semibold text-white">Chapa</span>
+                        <span class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-[11px] font-semibold text-white">Cash on Delivery</span>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-10 pt-6 text-center text-xs text-slate-500">
+                © 2026 Addis Electronics PLC. All rights reserved. Prices listed in Ethiopian Birr (ETB).
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- SLIDE-OVER SHOPPING CART DRAWER            -->
+    <!-- ========================================== -->
+    <div id="cartOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden" onclick="toggleCart(false)"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full slide-over flex flex-col">
+        <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+            <h3 class="font-extrabold text-lg text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-cart-shopping text-brand-600"></i> Your Cart
+            </h3>
+            <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Cart items populated via JS -->
+        </div>
+
+        <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+            <div class="flex justify-between text-xs text-slate-600">
+                <span>Subtotal</span>
+                <span id="cartSubtotal" class="font-semibold">0 Br</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-600">
+                <span>VAT (15%)</span>
+                <span id="cartVat" class="font-semibold">0 Br</span>
+            </div>
+            <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                <span>Total</span>
+                <span id="cartTotal">0 Br</span>
+            </div>
+            <button id="checkoutBtn" onclick="openCheckoutModal()" class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 text-white font-bold rounded-xl transition shadow-md text-sm">
+                Proceed to Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- CHECKOUT MODAL                             -->
+    <!-- ========================================== -->
+    <div id="checkoutModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white">
+                <h3 class="font-extrabold text-lg text-slate-900">Complete Your Order</h3>
+                <button onclick="closeModal('checkoutModal')" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="checkoutForm" onsubmit="submitOrder(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                    <input id="coName" type="text" required placeholder="e.g., Abebe Kebede" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-brand-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number (Ethiopian)</label>
+                    <input id="coPhone" type="tel" required placeholder="+251 91 123 4567" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-brand-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Delivery Address (Addis Ababa Sub-city / Area)</label>
+                    <input id="coAddress" type="text" required placeholder="e.g., Bole Sub-city, near Edna Mall" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-brand-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-2">Payment Method</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="border border-slate-200 rounded-xl p-3 flex items-center gap-2 cursor-pointer hover:border-brand-500">
+                            <input type="radio" name="paymentMethod" value="Telebirr" checked class="accent-brand-600">
+                            <span class="text-xs font-bold">Telebirr</span>
+                        </label>
+                        <label class="border border-slate-200 rounded-xl p-3 flex items-center gap-2 cursor-pointer hover:border-brand-500">
+                            <input type="radio" name="paymentMethod" value="CBE Birr" class="accent-brand-600">
+                            <span class="text-xs font-bold">CBE Birr</span>
+                        </label>
+                        <label class="border border-slate-200 rounded-xl p-3 flex items-center gap-2 cursor-pointer hover:border-brand-500">
+                            <input type="radio" name="paymentMethod" value="Chapa" class="accent-brand-600">
+                            <span class="text-xs font-bold">Chapa</span>
+                        </label>
+                        <label class="border border-slate-200 rounded-xl p-3 flex items-center gap-2 cursor-pointer hover:border-brand-500">
+                            <input type="radio" name="paymentMethod" value="Cash on Delivery" class="accent-brand-600">
+                            <span class="text-xs font-bold">Cash on Delivery</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-600">Total Payable (incl. VAT)</span>
+                    <span id="coTotalDisplay" class="text-base font-extrabold text-brand-700">0 Br</span>
+                </div>
+                <button type="submit" id="placeOrderBtn" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition shadow-md text-sm">
+                    Confirm & Place Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- AUTH / PROFILE & ORDER HISTORY MODAL       -->
+    <!-- ========================================== -->
+    <div id="authModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                <h3 id="authModalTitle" class="font-extrabold text-lg text-slate-900">Account</h3>
+                <button onclick="closeModal('authModal')" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5" id="authModalContent">
+                <!-- Populated dynamically for Login/Register or Profile/Orders -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ADMIN ADD / EDIT PRODUCT MODAL             -->
+    <!-- ========================================== -->
+    <div id="productModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                <h3 id="productModalTitle" class="font-extrabold text-lg text-slate-900">Add New Product</h3>
+                <button onclick="closeModal('productModal')" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="productForm" onsubmit="saveProduct(event)" class="p-5 space-y-4">
+                <input type="hidden" id="prodId">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Product Name</label>
+                    <input id="prodName" type="text" required class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-brand-500 outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
+                        <select id="prodCategory" required class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-brand-500 outline-none">
+                            <option value="Smartphones">Smartphones</option>
+                            <option value="Laptops">Laptops</option>
+                            <option value="Audio">Audio</option>
+                            <option value="Smartwatches">Smartwatches</option>
+                            <option value="Gaming">Gaming</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Price (ETB / Br)</label>
+                        <input id="prodPrice" type="number" min="1" required class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-brand-500 outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Stock Quantity</label>
+                        <input id="prodStock" type="number" min="0" required class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-brand-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Image URL</label>
+                        <input id="prodImage" type="url" required placeholder="https://..." class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-brand-500 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Key Specs (Short description)</label>
+                    <textarea id="prodSpecs" rows="2" required placeholder="e.g., 256GB, 8GB RAM, 1-Year Warranty" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:border-brand-500 outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition text-sm">
+                    Save Product
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- FIREBASE & APPLICATION LOGIC               -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Environment Config
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'addis-electronics-default';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isLocalDemo = false;
+
+        // Global State
+        const CATEGORIES = ['All', 'Smartphones', 'Laptops', 'Audio', 'Smartwatches', 'Gaming', 'Accessories'];
+        let selectedCategory = 'All';
+        let searchQuery = '';
+        let products = [];
+        let orders = [];
+        let cart = [];
+
+        // Initial Realistic Ethiopian Electronics Seed Catalog
+        const SEED_PRODUCTS = [
+            {
+                name: 'iPhone 15 Pro Max (256GB)',
+                category: 'Smartphones',
+                price: 138000,
+                stock: 8,
+                specs: '6.7" Super Retina XDR, A17 Pro, Natural Titanium, 1-Yr Warranty',
+                image: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                name: 'Samsung Galaxy S24 Ultra',
+                category: 'Smartphones',
+                price: 129500,
+                stock: 6,
+                specs: '512GB, 12GB RAM, 200MP Camera, S-Pen included',
+                image: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                name: 'MacBook Pro 14" M3',
+                category: 'Laptops',
+                price: 225000,
+                stock: 4,
+                specs: 'Apple M3 Chip, 16GB Unified Memory, 512GB SSD, Space Gray',
+                image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                name: 'HP Spectre x360 14',
+                category: 'Laptops',
+                price: 145000,
+                stock: 3,
+                specs: 'Intel Core Ultra 7, 16GB RAM, 1TB SSD, OLED Touch',
+                image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                name: 'Sony WH-1000XM5 Headphones',
+                category: 'Audio',
+                price: 38500,
+                stock: 12,
+                specs: 'Industry-leading Noise Cancelling, 30hr battery, Multipoint',
+                image: 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                name: 'Apple AirPods Pro (2nd Gen)',
+                category: 'Audio',
+                price: 29000,
+                stock: 15,
+                specs: 'USB-C MagSafe Case, Active Noise Cancellation, Spatial Audio',
+                image: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                name: 'Apple Watch Ultra 2',
+                category: 'Smartwatches',
+                price: 89000,
+                stock: 2,
+                specs: '49mm Titanium Case, GPS + Cellular, Orange Ocean Band',
+                image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                name: 'PlayStation 5 Slim (1TB)',
+                category: 'Gaming',
+                price: 78500,
+                stock: 5,
+                specs: 'Disc Edition, DualSense Wireless Controller, 4K 120Hz',
+                image: 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                name: 'Anker 20,000mAh Power Bank',
+                category: 'Accessories',
+                price: 6800,
+                stock: 24,
+                specs: '65W Fast Charging for Phones & Laptops, USB-C PD',
+                image: 'https://images.unsplash.com/photo-1609592424109-dd9892f1b177?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                name: 'Xiaomi Redmi Note 13 Pro',
+                category: 'Smartphones',
+                price: 34500,
+                stock: 14,
+                specs: '256GB, 8GB RAM, 120Hz AMOLED, 200MP Main Camera',
+                image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // Formatting Helper
+        function formatETB(amount) {
+            return Number(amount || 0).toLocaleString('en-US') + ' Br';
+        }
+
+        // Toast Notification
+        window.showToast = function(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const colors = {
+                success: 'bg-slate-900 text-white border-emerald-500',
+                error: 'bg-red-600 text-white border-red-400',
+                info: 'bg-brand-700 text-white border-brand-400'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-white',
+                info: 'fa-circle-info text-amber-300'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl border-l-4 text-xs sm:text-sm font-medium transform transition-all duration-300 ${colors[type]}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        };
+
+        // Initialize Firebase & Auth
+        async function initApp() {
+            renderCategoryTabs();
+
+            if (!firebaseConfig) {
+                isLocalDemo = true;
+                products = SEED_PRODUCTS.map((p, i) => ({ id: 'local-' + i, ...p }));
+                document.getElementById('catalogLoading').classList.add('hidden');
+                document.getElementById('productsGrid').classList.remove('hidden');
+                renderProducts();
+                renderAdmin();
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Authenticate first (RULE 3)
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    currentUser = user;
+                    if (user) {
+                        document.getElementById('authBtnText').textContent = 'Account';
+                        await seedProductsIfEmpty();
+                        listenToDatabase();
+                    }
+                });
+            } catch (err) {
+                console.error("Firebase init error:", err);
+                showToast("Running in offline preview mode", "info");
+                isLocalDemo = true;
+                products = SEED_PRODUCTS.map((p, i) => ({ id: 'local-' + i, ...p }));
+                document.getElementById('catalogLoading').classList.add('hidden');
+                document.getElementById('productsGrid').classList.remove('hidden');
+                renderProducts();
+                renderAdmin();
+            }
+        }
+
+        // Seed Firestore once if products collection is empty
+        async function seedProductsIfEmpty() {
+            if (!db || !currentUser) return;
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+            const snap = await getDocs(colRef);
+            if (snap.empty) {
+                for (const item of SEED_PRODUCTS) {
+                    await addDoc(colRef, { ...item, createdAt: Date.now() });
+                }
+            }
+        }
+
+        // Real-time Firestore listeners (RULE 1 & 2)
+        function listenToDatabase() {
+            if (!db || !currentUser) return;
+
+            const prodCol = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+            onSnapshot(prodCol, (snapshot) => {
+                products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                document.getElementById('catalogLoading').classList.add('hidden');
+                document.getElementById('productsGrid').classList.remove('hidden');
+                renderProducts();
+                renderAdmin();
+            }, (error) => {
+                console.error("Products snapshot error:", error);
+            });
+
+            const orderCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+            onSnapshot(orderCol, (snapshot) => {
+                orders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderAdmin();
+            }, (error) => {
+                console.error("Orders snapshot error:", error);
+            });
+        }
+
+        // Category Tabs
+        function renderCategoryTabs() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = CATEGORIES.map(cat => `
+                <button onclick="filterCategory('${cat}')" 
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+                        selectedCategory === cat 
+                        ? 'bg-slate-900 text-white shadow-sm' 
+                        : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                    }">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        window.filterCategory = function(cat) {
+            selectedCategory = cat;
+            renderCategoryTabs();
+            renderProducts();
+        };
+
+        window.handleSearch = function(val) {
+            searchQuery = val.trim().toLowerCase();
+            document.getElementById('searchInputDesktop').value = val;
+            document.getElementById('searchInputMobile').value = val;
+            renderProducts();
+        };
+
+        window.resetFilters = function() {
+            selectedCategory = 'All';
+            searchQuery = '';
+            document.getElementById('searchInputDesktop').value = '';
+            document.getElementById('searchInputMobile').value = '';
+            renderCategoryTabs();
+            renderProducts();
+        };
+
+        window.scrollToProducts = function() {
+            document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        // Render Storefront Grid
+        window.renderProducts = function() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyProductsState');
+            const sortBy = document.getElementById('sortSelect').value;
+
+            let filtered = products.filter(p => {
+                const matchCat = selectedCategory === 'All' || p.category === selectedCategory;
+                const matchSearch = !searchQuery || 
+                    p.name.toLowerCase().includes(searchQuery) || 
+                    p.category.toLowerCase().includes(searchQuery) ||
+                    (p.specs || '').toLowerCase().includes(searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            if (sortBy === 'priceLow') filtered.sort((a, b) => a.price - b.price);
+            else if (sortBy === 'priceHigh') filtered.sort((a, b) => b.price - a.price);
+            else if (sortBy === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.classList.remove('hidden');
+
+            grid.innerHTML = filtered.map(p => {
+                const outOfStock = p.stock <= 0;
+                const lowStock = p.stock > 0 && p.stock <= 3;
+                return `
+                <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col group">
+                    <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                        <img src="${p.image}" alt="${p.name}" 
+                            onerror="this.src='https://placehold.co/600x450/e2e8f0/475569?text=Addis+Electronics'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs text-[10px] font-bold text-slate-800 shadow-xs">
+                            ${p.category}
+                        </span>
+                        ${lowStock ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-amber-400 text-slate-900 text-[10px] font-bold shadow-xs">Only ${p.stock} left</span>` : ''}
+                        ${outOfStock ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-red-600 text-white text-[10px] font-bold shadow-xs">Out of Stock</span>` : ''}
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base line-clamp-1">${p.name}</h3>
+                        <p class="text-xs text-slate-500 mt-1 line-clamp-2 flex-1">${p.specs || ''}</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-[10px] text-slate-400 font-semibold uppercase">Price (ETB)</p>
+                                <p class="font-extrabold text-brand-700 text-base">${formatETB(p.price)}</p>
+                            </div>
+                            <button onclick="addToCart('${p.id}')" ${outOfStock ? 'disabled' : ''} 
+                                class="px-3.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+                                    outOfStock 
+                                    ? 'bg-slate-200 text-slate-400 cursor-not-allowed' 
+                                    : 'bg-slate-900 hover:bg-brand-600 text-white shadow-sm'
+                                }">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        };
+
+        // Cart Logic
+        window.addToCart = function(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product || product.stock <= 0) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                if (existing.qty >= product.stock) {
+                    showToast(`Only ${product.stock} available in stock`, 'info');
+                    return;
+                }
+                existing.qty += 1;
+            } else {
+                cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`${product.name} added to cart!`);
+        };
+
+        window.updateCartQty = function(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            const product = products.find(p => p.id === productId);
+            if (!item) return;
+
+            const nextQty = item.qty + delta;
+            if (nextQty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            } else if (product && nextQty > product.stock) {
+                showToast(`Maximum stock reached (${product.stock})`, 'info');
+                return;
+            } else {
+                item.qty = nextQty;
+            }
+            updateCartUI();
+        };
+
+        window.removeFromCart = function(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        };
+
+        function getCartTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const vat = Math.round(subtotal * 0.15);
+            return { subtotal, vat, total: subtotal + vat };
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartCountBadge').textContent = count;
+
+            const container = document.getElementById('cartItemsContainer');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-slate-400">
+                        <i class="fa-solid fa-cart-shopping text-4xl mb-3 opacity-30"></i>
+                        <p class="text-sm font-medium text-slate-600">Your cart is empty</p>
+                        <p class="text-xs mt-1">Browse products and add items to start shopping.</p>
+                    </div>`;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex gap-3 bg-white border border-slate-200 rounded-xl p-3">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover shrink-0 bg-slate-100">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs font-bold text-slate-900 truncate">${item.name}</h4>
+                            <p class="text-xs font-extrabold text-brand-700 mt-0.5">${formatETB(item.price)}</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center gap-2 bg-slate-100 rounded-lg px-1.5 py-0.5">
+                                    <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-slate-700 font-bold">-</button>
+                                    <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                                    <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-slate-700 font-bold">+</button>
+                                </div>
+                                <button onclick="removeFromCart('${item.id}')" class="text-slate-400 hover:text-red-500 text-xs">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const { subtotal, vat, total } = getCartTotals();
+            document.getElementById('cartSubtotal').textContent = formatETB(subtotal);
+            document.getElementById('cartVat').textContent = formatETB(vat);
+            document.getElementById('cartTotal').textContent = formatETB(total);
+            document.getElementById('checkoutBtn').disabled = cart.length === 0;
+        }
+
+        window.toggleCart = function(open) {
+            const overlay = document.getElementById('cartOverlay');
+            const drawer = document.getElementById('cartDrawer');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        };
+
+        // Checkout & Order Placement
+        window.openCheckoutModal = function() {
+            if (cart.length === 0) return;
+            toggleCart(false);
+            const { total } = getCartTotals();
+            document.getElementById('coTotalDisplay').textContent = formatETB(total);
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        };
+
+        window.submitOrder = async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('placeOrderBtn');
+            btn.disabled = true;
+            btn.textContent = 'Processing...';
+
+            const name = document.getElementById('coName').value.trim();
+            const phone = document.getElementById('coPhone').value.trim();
+            const address = document.getElementById('coAddress').value.trim();
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            const { subtotal, vat, total } = getCartTotals();
+
+            const newOrder = {
+                customerName: name,
+                phone,
+                address,
+                paymentMethod,
+                items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
+                subtotal,
+                vat,
+                total,
+                status: 'Pending',
+                userId: currentUser ? currentUser.uid : 'guest',
+                createdAt: Date.now()
+            };
+
+            try {
+                if (db && !isLocalDemo) {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'orders'), newOrder);
+                    // Decrement stock in Firestore
+                    for (const item of cart) {
+                        const prod = products.find(p => p.id === item.id);
+                        if (prod) {
+                            const newStock = Math.max(0, prod.stock - item.qty);
+                            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', prod.id), { stock: newStock });
+                        }
+                    }
+                } else {
+                    orders.unshift({ id: 'ORD-' + Math.floor(1000 + Math.random() * 9000), ...newOrder });
+                    cart.forEach(item => {
+                        const prod = products.find(p => p.id === item.id);
+                        if (prod) prod.stock = Math.max(0, prod.stock - item.qty);
+                    });
+                    renderProducts();
+                    renderAdmin();
+                }
+
+                cart = [];
+                updateCartUI();
+                document.getElementById('checkoutForm').reset();
+                closeModal('checkoutModal');
+                showToast('Order placed successfully! Thank you for shopping with Addis Electronics.');
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to place order. Please try again.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Confirm & Place Order';
+            }
+        };
+
+        // Account & Order History Modal
+        window.openAuthOrProfile = function() {
+            const content = document.getElementById('authModalContent');
+            document.getElementById('authModalTitle').textContent = 'Customer Account & Orders';
+            const userOrders = orders.filter(o => !currentUser || o.userId === currentUser.uid || isLocalDemo);
+
+            content.innerHTML = `
+                <div class="space-y-4">
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                        <p class="text-xs font-bold text-slate-500 uppercase">Signed In Session</p>
+                        <p class="text-xs font-mono text-slate-800 break-all mt-1">${currentUser ? currentUser.uid : 'Guest Demo Session'}</p>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-extrabold text-slate-900 mb-2">Recent Orders (${userOrders.length})</h4>
+                        <div class="space-y-2 max-h-60 overflow-y-auto">
+                            ${userOrders.length === 0 
+                                ? '<p class="text-xs text-slate-500 py-4 text-center">No orders placed yet.</p>' 
+                                : userOrders.map(o => `
+                                    <div class="p-3 border border-slate-200 rounded-xl text-xs flex justify-between items-center">
+                                        <div>
+                                            <p class="font-bold text-slate-900">${o.customerName} • ${o.paymentMethod}</p>
+                                            <p class="text-slate-500">${o.items.length} item(s) • ${new Date(o.createdAt).toLocaleDateString()}</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-extrabold text-brand-700">${formatETB(o.total)}</p>
+                                            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700">${o.status}</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('authModal').classList.remove('hidden');
+        };
+
+        // View & Modal Helpers
+        window.switchView = function(view) {
+            const storeView = document.getElementById('storeView');
+            const adminView = document.getElementById('adminView');
+            const storeBtn = document.getElementById('navStoreBtn');
+            const adminBtn = document.getElementById('navAdminBtn');
+
+            if (view === 'admin') {
+                storeView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                adminBtn.className = 'px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-brand-50 text-brand-600 transition flex items-center gap-1.5';
+                storeBtn.className = 'px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-600 hover:bg-slate-100 transition';
+                renderAdmin();
+            } else {
+                adminView.classList.add('hidden');
+                storeView.classList.remove('hidden');
+                storeBtn.className = 'px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-brand-50 text-brand-600 transition';
+                adminBtn.className = 'px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.switchAdminTab = function(tab) {
+            const invBtn = document.getElementById('adminTabInventory');
+            const ordBtn = document.getElementById('adminTabOrders');
+            const invSec = document.getElementById('adminInventorySection');
+            const ordSec = document.getElementById('adminOrdersSection');
+
+            if (tab === 'orders') {
+                invSec.classList.add('hidden');
+                ordSec.classList.remove('hidden');
+                ordBtn.className = 'px-4 py-2.5 text-sm font-bold border-b-2 border-brand-600 text-brand-600';
+                invBtn.className = 'px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800';
+            } else {
+                ordSec.classList.add('hidden');
+                invSec.classList.remove('hidden');
+                invBtn.className = 'px-4 py-2.5 text-sm font-bold border-b-2 border-brand-600 text-brand-600';
+                ordBtn.className = 'px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800';
+            }
+        };
+
+        window.closeModal = function(id) {
+            document.getElementById(id).classList.add('hidden');
+        };
+
+        // Admin Dashboard Rendering
+        window.renderAdmin = function() {
+            const totalRev = orders.filter(o => o.status !== 'Cancelled').reduce((s, o) => s + Number(o.total || 0), 0);
+            const lowStockCount = products.filter(p => p.stock <= 3).length;
+
+            document.getElementById('kpiRevenue').textContent = formatETB(totalRev);
+            document.getElementById('kpiOrders').textContent = orders.length;
+            document.getElementById('kpiProducts').textContent = products.length;
+            document.getElementById('kpiLowStock').textContent = lowStockCount;
+
+            // Inventory Table
+            const invBody = document.getElementById('adminProductsBody');
+            invBody.innerHTML = products.map(p => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="px-5 py-3 flex items-center gap-3">
+                        <img src="${p.image}" class="w-10 h-10 rounded-lg object-cover bg-slate-100" alt="${p.name}">
+                        <span class="font-bold text-slate-900">${p.name}</span>
+                    </td>
+                    <td class="px-5 py-3 text-slate-600">${p.category}</td>
+                    <td class="px-5 py-3 font-bold text-slate-900">${formatETB(p.price)}</td>
+                    <td class="px-5 py-3">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${p.stock <= 3 ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">
+                            ${p.stock} in stock
+                        </span>
+                    </td>
+                    <td class="px-5 py-3 text-right space-x-2">
+                        <button onclick="openProductModal('${p.id}')" class="text-xs font-bold text-brand-600 hover:underline">Edit</button>
+                        <button onclick="deleteProduct('${p.id}')" class="text-xs font-bold text-red-600 hover:underline">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Orders Table
+            const ordBody = document.getElementById('adminOrdersBody');
+            ordBody.innerHTML = orders.length === 0 
+                ? `<tr><td colspan="6" class="text-center py-8 text-slate-400">No orders placed yet.</td></tr>`
+                : orders.map(o => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="px-5 py-3 font-mono text-xs text-slate-500">#${String(o.id).slice(-6)}</td>
+                    <td class="px-5 py-3">
+                        <p class="font-bold text-slate-900">${o.customerName}</p>
+                        <p class="text-xs text-slate-500">${o.phone} • ${o.address}</p>
+                    </td>
+                    <td class="px-5 py-3 text-xs font-semibold">${o.paymentMethod}</td>
+                    <td class="px-5 py-3 font-bold text-brand-700">${formatETB(o.total)}</td>
+                    <td class="px-5 py-3">
+                        <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-xs font-bold border border-slate-200 rounded-lg px-2 py-1 bg-white outline-none">
+                            ${['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'].map(s => 
+                                `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`
+                            ).join('')}
+                        </select>
+                    </td>
+                    <td class="px-5 py-3 text-xs text-slate-500">${new Date(o.createdAt).toLocaleDateString()}</td>
+                </tr>
+            `).join('');
+        };
+
+        // Admin Product CRUD
+        window.openProductModal = function(prodId = null) {
+            const form = document.getElementById('productForm');
+            form.reset();
+            document.getElementById('prodId').value = '';
+            document.getElementById('productModalTitle').textContent = prodId ? 'Edit Product' : 'Add New Product';
+
+            if (prodId) {
+                const p = products.find(x => x.id === prodId);
+                if (p) {
+                    document.getElementById('prodId').value = p.id;
+                    document.getElementById('prodName').value = p.name;
+                    document.getElementById('prodCategory').value = p.category;
+                    document.getElementById('prodPrice').value = p.price;
+                    document.getElementById('prodStock').value = p.stock;
+                    document.getElementById('prodImage').value = p.image;
+                    document.getElementById('prodSpecs').value = p.specs || '';
+                }
+            }
+            document.getElementById('productModal').classList.remove('hidden');
+        };
+
+        window.saveProduct = async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('prodId').value;
+            const data = {
+                name: document.getElementById('prodName').value.trim(),
+                category: document.getElementById('prodCategory').value,
+                price: Number(document.getElementById('prodPrice').value),
+                stock: Number(document.getElementById('prodStock').value),
+                image: document.getElementById('prodImage').value.trim(),
+                specs: document.getElementById('prodSpecs').value.trim(),
+                updatedAt: Date.now()
+            };
+
+            try {
+                if (db && !isLocalDemo) {
+                    if (id) {
+                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id), data);
+                    } else {
+                        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'products'), { ...data, createdAt: Date.now() });
+                    }
+                } else {
+                    if (id) {
+                        const idx = products.findIndex(p => p.id === id);
+                        if (idx > -1) products[idx] = { ...products[idx], ...data };
+                    } else {
+                        products.unshift({ id: 'local-' + Date.now(), ...data });
+                    }
+                    renderProducts();
+                    renderAdmin();
+                }
+                closeModal('productModal');
+                showToast(id ? 'Product updated successfully' : 'New product added');
+            } catch (err) {
+                console.error(err);
+                showToast('Error saving product', 'error');
+            }
+        };
+
+        window.deleteProduct = async function(id) {
+            try {
+                if (db && !isLocalDemo) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id));
+                } else {
+                    products = products.filter(p => p.id !== id);
+                    renderProducts();
+                    renderAdmin();
+                }
+                showToast('Product removed from inventory');
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to delete product', 'error');
+            }
+        };
+
+        window.updateOrderStatus = async function(orderId, newStatus) {
+            try {
+                if (db && !isLocalDemo) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', orderId), { status: newStatus });
+                } else {
+                    const order = orders.find(o => o.id === orderId);
+                    if (order) order.status = newStatus;
+                    renderAdmin();
+                }
+                showToast(`Order status updated to ${newStatus}`);
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to update order status', 'error');
+            }
+        };
+
+        // Start App
+        window.addEventListener('DOMContentLoaded', () => {
+            updateCartUI();
+            initApp();
+        });
+    </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+
+</body>
+</html>
